@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ClipboardPaste, Minimize2, Plus, RotateCcw } from 'lucide-react';
+import { Check, ClipboardPaste, Minimize2, RotateCcw } from 'lucide-react';
 import type { BubblePosition, DraftEntry, FloatingStep, TrimConfig } from '../types/memo';
 import { readFromClipboard } from '../utils/storage';
 import { formatEndMarkerLabel, trimTokenText } from '../utils/tokenTrimmer';
@@ -241,16 +241,20 @@ export function FloatingWidget({
         style={style}
         title={hasPausedDraft ? `إكمال (${draft.step}/3)` : 'فتح الزر العائم'}
         aria-label={hasPausedDraft ? `إكمال الحساب خطوة ${draft.step}` : 'فتح الزر العائم'}
-        className={`fixed z-50 flex h-11 w-11 select-none items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
+        className={`fixed z-50 flex h-11 w-11 select-none items-center justify-center overflow-hidden rounded-full border shadow-lg backdrop-blur-md transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
           hasPausedDraft
             ? 'border-amber-400/70 bg-amber-500 text-slate-950 shadow-amber-950/60'
-            : 'border-emerald-400/40 bg-[#10141D]/92 text-emerald-400 shadow-black/70 hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950'
+            : 'border-cyan-400/60 bg-black shadow-cyan-950/70 hover:border-cyan-300'
         }`}
       >
         {hasPausedDraft ? (
           <span className="font-mono text-[11px] font-bold tabular-nums">{draft.step}/3</span>
         ) : (
-          <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+          <img
+            src="/pwa-192x192.png"
+            alt="VK Iid"
+            className="h-full w-full rounded-full object-cover pointer-events-none"
+          />
         )}
       </button>
     );

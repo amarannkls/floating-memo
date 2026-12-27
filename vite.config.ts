@@ -12,11 +12,11 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'الجامع العائم — أداة أندرويد محلية',
-          short_name: 'الجامع',
+          name: 'VK Iid',
+          short_name: 'VK Iid',
           description: 'أداة محلية بالكامل (بدون إنترنت) لتجميع رقم وكلمة مرور وتوكن مع قص تلقائي لـ vk1 وحفظ السجل في مذكرة يومية مؤرخة.',
           theme_color: '#07090E',
           background_color: '#07090E',

@@ -86,7 +86,12 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-[#1E2534] bg-[#07090E]/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-4">
           <div className="flex items-center gap-2.5">
-            <span className="text-base font-bold tracking-tight text-white">المذكرة</span>
+            <img
+              src="/pwa-192x192.png"
+              alt="VK Iid"
+              className="h-7 w-7 rounded-full border border-cyan-400/40 bg-black object-cover"
+            />
+            <span className="dir-ltr text-base font-bold tracking-tight text-white">VK Iid</span>
             <span className="text-xs text-slate-500 tabular-nums">{accounts.length}</span>
           </div>
 

@@ -106,7 +106,7 @@ class FloatingOverlayService : Service() {
         val channelId = "memo_overlay_channel"
         val channel = NotificationChannel(
             channelId,
-            "المذكرة العائمة",
+            "VK Iid",
             NotificationManager.IMPORTANCE_LOW
         )
         val manager = getSystemService(NotificationManager::class.java)
@@ -123,7 +123,7 @@ class FloatingOverlayService : Service() {
         )
 
         val notification = Notification.Builder(this, channelId)
-            .setContentTitle("المذكرة العائمة فوق التطبيقات")
+            .setContentTitle("VK Iid تعمل فوق التطبيقات")
             .setContentText("اضغط هنا لفتح النافذة الصغيرة فوق أي تطبيق")
             .setSmallIcon(android.R.drawable.ic_input_add)
             .setContentIntent(pendingOpen)
@@ -238,13 +238,18 @@ class FloatingOverlayService : Service() {
     private fun updateBubbleLook() {
         bubbleView?.let { bubble ->
             val hasDraft = number.isNotEmpty() || password.isNotEmpty() || token.isNotEmpty()
-            bubble.text = if (hasDraft) "$step/3" else "+"
-            bubble.textSize = if (hasDraft) 11.5f else 20f
-            bubble.setTextColor(Color.parseColor(if (hasDraft) "#07090E" else "#34D399"))
-            bubble.background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.parseColor(if (hasDraft) "#F59E0B" else "#EB10141D"))
-                setStroke(dp(1), Color.parseColor(if (hasDraft) "#FCD34D" else "#10B981"))
+            if (hasDraft) {
+                bubble.text = "$step/3"
+                bubble.textSize = 11.5f
+                bubble.setTextColor(Color.parseColor("#07090E"))
+                bubble.background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(Color.parseColor("#F59E0B"))
+                    setStroke(dp(1), Color.parseColor("#FCD34D"))
+                }
+            } else {
+                bubble.text = ""
+                bubble.setBackgroundResource(R.mipmap.ic_launcher_round)
             }
         }
     }
